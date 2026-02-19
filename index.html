@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muralidhar Nalumachu | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #12181b; 
+            --white: #ffffff;
+            --coral: #ff8e61;
+            --crimson: #ce002d;
+            --burgundy: #7d001e;
+            --grid-line: rgba(255, 255, 255, 0.08);
+            --code-font: 'Ubuntu Mono', monospace;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background-color: var(--bg-dark);
+            background-image: 
+                linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px);
+            background-size: 45px 45px;
+            color: var(--white);
+            font-family: 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* --- WELCOME SCREEN --- */
+        #welcome-screen {
+            position: fixed; inset: 0;
+            display: flex; justify-content: center; align-items: center;
+            background-color: var(--bg-dark);
+            z-index: 9999;
+            animation: fadeOut 0.8s forwards 3s;
+        }
+
+        .welcome-text {
+            font-family: var(--code-font); font-size: 2.5rem;
+            border-right: 4px solid var(--crimson);
+            white-space: nowrap; overflow: hidden; width: 0;
+            animation: typingIntro 1.5s steps(25) forwards, blink 0.6s infinite;
+        }
+
+        /* --- MAIN SITE --- */
+        #main-site { opacity: 0; animation: fadeInContent 1s forwards 3.5s; }
+
+        .hero {
+            max-width: 1200px; margin: 0 auto; padding: 80px 40px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .hero-content { flex: 1; padding-right: 50px; }
+        h1 { font-size: clamp(3rem, 10vw, 5rem); margin: 0; line-height: 1.1; }
+        .degree { font-size: 1.6rem; color: var(--coral); font-family: var(--code-font); margin-top: 10px; font-weight: bold; }
+
+        .tagline-container { height: 2.5rem; margin: 20px 0; display: flex; align-items: center; }
+        .tagline {
+            color: var(--white); font-family: var(--code-font); font-size: 1.4rem;
+            white-space: nowrap; overflow: hidden; border-right: 3px solid var(--crimson); width: 0;
+            animation: typingTagline 2.5s steps(50) forwards 4s, blink 0.6s infinite;
+        }
+
+        .profile-img {
+            width: 350px; height: 350px; border-radius: 50%;
+            object-fit: cover; object-position: center;
+            border: 10px solid var(--crimson);
+            box-shadow: 0 0 50px rgba(206, 0, 45, 0.4);
+        }
+
+        /* --- SCROLLING TRACKS --- */
+        .scroll-section { padding: 40px 0; overflow: hidden; background: rgba(0,0,0,0.3); border-top: 1px solid var(--grid-line); }
+        .section-title { text-align: center; color: var(--coral); margin-bottom: 20px; font-size: 2rem; }
+        
+        .track-wrapper { 
+            display: flex; 
+            width: max-content; 
+            animation: scroll-rtl 25s linear infinite; 
+        }
+        .track-wrapper:hover { animation-play-state: paused; }
+        
+        .card {
+            background: linear-gradient(145deg, var(--burgundy), #4a0012);
+            width: 240px; min-height: 220px; margin: 0 15px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border-radius: 20px; border: 2px solid var(--crimson); padding: 20px;
+            text-align: center; transition: 0.3s;
+        }
+        .card:hover { transform: scale(1.05); border-color: var(--coral); }
+        .card img { width: 80px; height: 80px; margin-bottom: 12px; border-radius: 12px; object-fit: cover; }
+        
+        .view-btn {
+            margin-top: 15px; padding: 8px 18px;
+            background: var(--crimson); border: none; color: white;
+            border-radius: 5px; cursor: pointer; font-weight: bold;
+            transition: 0.3s;
+        }
+        .view-btn:hover { background: var(--white); color: var(--crimson); }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none; position: fixed; z-index: 10000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.95); justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: var(--bg-dark); border: 2px solid var(--crimson);
+            padding: 40px; border-radius: 24px; max-width: 900px; width: 90%;
+            position: relative; text-align: center; max-height: 85vh; overflow-y: auto;
+        }
+        .close-modal { position: absolute; top: 15px; right: 25px; color: white; font-size: 3rem; cursor: pointer; }
+        .modal-gallery {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; margin-top: 25px;
+        }
+        .modal-gallery img { width: 100%; border-radius: 12px; border: 1px solid var(--crimson); box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+
+        .contact { text-align: center; padding: 80px 40px; }
+        .social-links { display: flex; justify-content: center; gap: 40px; margin-top: 30px; }
+        .social-links a { color: white; font-size: 2.5rem; transition: 0.3s; }
+        .social-links a:hover { color: var(--coral); transform: translateY(-5px); }
+
+        /* --- ANIMATIONS --- */
+        @keyframes typingIntro { from { width: 0; } to { width: 480px; } }
+        @keyframes typingTagline { from { width: 0; } to { width: 630px; } }
+        @keyframes blink { 50% { border-color: transparent } }
+        @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+        @keyframes fadeInContent { to { opacity: 1; } }
+        @keyframes scroll-rtl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        @media (max-width: 850px) {
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .hero-content { padding-right: 0; margin-top: 30px; }
+            .profile-img { width: 250px; height: 250px; }
+            .tagline-container { justify-content: center; }
+            @keyframes typingIntro { from { width: 0; } to { width: 300px; } }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen"><div class="welcome-text">Welcome to My Profile...</div></div>
+
+    <div id="main-site">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Muralidhar<br>Nalumachu</h1>
+                <div class="degree">B.Sc. Computer Science</div>
+                <div class="tagline-container">
+                    <div class="tagline">> Video Editor | Graphic Designer | Audio Mixing</div>
+                </div>
+                <p style="color: #cbd5e0; font-size: 1.1rem;">Motivated and responsible individual with strong technical and organizational skills. Actively involved in service activities and experienced in teamwork and audio-visual coordination. Committed to continuous learning and contributing effectively to organizational growth..</p>
+            </div>
+            <img src="me.JPG" alt="Muralidhar" class="profile-img">
+        </section>
+
+        <div class="scroll-section">
+            <h2 class="section-title">Professional Skills</h2>
+            <div class="track-wrapper">
+                <div class="card"><img src="video.jpeg" alt="Video"><span>Video Editing</span></div>
+                <div class="card"><img src="graphic.png" alt="Design"><span>Graphic Design</span></div>
+                <div class="card"><img src="audio.JPG" alt="Audio"><span>Audio Mixing</span></div>
+        </div>
+
+        <div class="scroll-section">
+            <h2 class="section-title">Other Activities</h2>
+            <div class="track-wrapper">
+                <div class="card">
+                    <span>AVC Team of SSSIHL NDG</span>
+                    <button class="view-btn" onclick="openModal('AVC')">View More</button>
+                </div>
+                <div class="card">
+                    <span>Maintenance Team of SSSIHL NDG</span>
+                    <button class="view-btn" onclick="openModal('Maintenance')">View More</button>
+                </div>
+                <div class="card">
+                    <span>Member of SSSSO Telangana</span>
+                    <button class="view-btn" onclick="openModal('SSSSO')">View More</button>
+                </div>
+                <div class="card">
+                    <span>Member of Eco Einsteins</span>
+                    <button class="view-btn" onclick="openModal('EcoEinsteins')">View More</button>
+                </div>
+                <div class="card">
+                    <span>AVC Team of SSSIHL NDG</span>
+                    <button class="view-btn" onclick="openModal('AVC')">View More</button>
+                </div>
+                <div class="card">
+                    <span>Maintenance Team of SSSIHL NDG</span>
+                    <button class="view-btn" onclick="openModal('Maintenance')">View More</button>
+                </div>
+                <div class="card">
+                    <span>Member of SSSSO Telangana</span>
+                    <button class="view-btn" onclick="openModal('SSSSO')">View More</button>
+                </div>
+                <div class="card">
+                    <span>Member of Eco Einsteins</span>
+                    <button class="view-btn" onclick="openModal('EcoEinsteins')">View More</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+                <h2 id="modalTitle" style="color: var(--coral); margin-bottom: 10px;"></h2>
+                <p id="modalDesc" style="color: #cbd5e0; margin-bottom: 20px; line-height: 1.6;"></p>
+                <div class="modal-gallery" id="modalGallery"></div>
+            </div>
+        </div>
+
+        <footer class="contact">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="social-links">
+                <a href="mailto:muralidharnalumachu@gmail.com"><i class="fas fa-envelope"></i></a>
+
+        <a href="https://www.instagram.com/me.murali_" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/nalumachu-muralidhar-349516348/" target="_blank">
+          <i class="fab fa-linkedin"></i>        
+            </a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // THIS IS YOUR CONTENT - RESTORED
+        const data = {
+            Maintenance: {
+                title: "Maintenance Team of SSSIHL NDG",
+                desc: "The maintenance team in the hostel takes care of carpentry, electrical work, plumbing, and decoration. They repair damaged furniture, fix electrical issues, solve plumbing problems, and ensure proper lighting in all areas.During special occasions, they decorate the hostel and add lighting to create a pleasant and positive atmosphere. Their main goal is to provide a safe, clean, and comfortable living environment so that all residents can live peacefully without any problems..",
+                images: ["mc.JPG", "mc1.JPG", "mc2.JPG"]
+            },
+            AVC: {
+                title: "AVC Team of SSSIHL NDG",
+                desc: "AVC (Audio Visual & Communication) Team Sound mixing and audio management for bhajans and events. Audio recording of speeches and devotional programs, Displaying spiritual and awareness videos, Live streaming of programs, Maintenance of sound systems and technical equipment. The AVC team plays an important role in ensuring smooth communication and effective presentation of all service activities.",
+                images: ["AVC.JPG", "AVC2.JPG"]
+            },
+            SSSSO: {
+                title: "Member of SSSSO Telangana",
+                desc: "Sri Sathya Sai Seva Organizations, inspired by Sri Sathya Sai Baba, conducts various selfless service (seva) activities based on the principle Love All, Serve All.Their activities include free food distribution (Narayana Seva), medical camps and free hospitals, value-based education, village service (Grama Seva), disaster relief, environmental programs, and spiritual activities like bhajans and study circles. They also organize skill development programs such as tailoring, computer training, spoken English, and vocational training to help youth and women become self-reliant.The main objective is to serve society selflessly, promote unity and love, and empower individuals through education and skill developmentActive participation in service activities and community welfare programs under SSSSO.",
+                images: ["swami.jpeg"]
+            },
+            EcoEinsteins: {
+                title: "Member of Eco Einsteins",
+                desc: "Eco-Einsteins aims to build a greener campus and inspire students to take small but meaningful steps toward protecting the environment. The club believes that consistent action, teamwork, and awareness can create long-term environmental change.Waste segregation and recycling drives, Campus cleaning and plogging activities,Plastic reduction campEcoaigns, Water conservation initiatives, Paper and notebook recycling projects, Sustainability workshops and awareness programs,Collaboration with recycling organizations and NGOs",
+                images: ["eco.JPG", "eco1.JPG", "eco2.JPG"]
+            }
+        };
+
+        function openModal(type) {
+            const modal = document.getElementById('activityModal');
+            if (data[type]) {
+                document.getElementById('modalTitle').innerText = data[type].title;
+                document.getElementById('modalDesc').innerText = data[type].desc;
+                const gallery = document.getElementById('modalGallery');
+                gallery.innerHTML = '';
+                data[type].images.forEach(imgSrc => {
+                    const img = document.createElement('img');
+                    img.src = imgSrc;
+                    gallery.appendChild(img);
+                });
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; 
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('activityModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('activityModal')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
