@@ -415,6 +415,29 @@ footer{text-align:center;padding:40px;color:var(--muted);font-family:var(--font-
       <div class="card"><img src="audio.JPG" alt="Audio Mixing"><span>Audio Mixing</span></div>
     </div>
   </div>
+<!-- 4. ACTIVITIES -->
+  <div class="scroll-section">
+    <h2 class="section-title">Other Activities</h2>
+    <div class="track-wrapper">
+      <div class="card"><i class="fas fa-video activity-icon"></i><span>AVC Team of SSSIHL NDG</span><button class="view-btn" onclick="openModal('AVC')">View More</button></div>
+      <div class="card"><i class="fas fa-tools activity-icon"></i><span>Maintenance Team of SSSIHL NDG</span><button class="view-btn" onclick="openModal('Maintenance')">View More</button></div>
+      <div class="card"><i class="fas fa-hands-helping activity-icon"></i><span>Member of SSSSO Telangana</span><button class="view-btn" onclick="openModal('SSSSO')">View More</button></div>
+      <div class="card"><i class="fas fa-leaf activity-icon"></i><span>Member of Eco Einsteins</span><button class="view-btn" onclick="openModal('EcoEinsteins')">View More</button></div>
+      <div class="card"><i class="fas fa-video activity-icon"></i><span>AVC Team of SSSIHL NDG</span><button class="view-btn" onclick="openModal('AVC')">View More</button></div>
+      <div class="card"><i class="fas fa-tools activity-icon"></i><span>Maintenance Team of SSSIHL NDG</span><button class="view-btn" onclick="openModal('Maintenance')">View More</button></div>
+      <div class="card"><i class="fas fa-hands-helping activity-icon"></i><span>Member of SSSSO Telangana</span><button class="view-btn" onclick="openModal('SSSSO')">View More</button></div>
+      <div class="card"><i class="fas fa-leaf activity-icon"></i><span>Member of Eco Einsteins</span><button class="view-btn" onclick="openModal('EcoEinsteins')">View More</button></div>
+    </div>
+  </div>
+
+  <div id="activityModal" class="modal" onclick="closeActivityModalOnOutsideClick(event)">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription" style="color:var(--muted);line-height:1.7;"></p>
+      <div id="modalGallery" class="modal-gallery"></div>
+    </div>
+  </div>
 
   <!-- 3.5 CREATIVE PORTFOLIO -->
   <section class="creative-portfolio" id="creative-portfolio">
