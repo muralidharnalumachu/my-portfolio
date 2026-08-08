@@ -180,6 +180,32 @@ section{padding:100px 40px;max-width:1250px;margin:0 auto;}
 }
 .view-btn:hover{background:var(--tape);color:var(--bg);border-color:var(--tape);}
 
+/* ===== CREATIVE PORTFOLIO (scroll-linked parallax spread) ===== */
+.creative-portfolio{text-align:center;}
+.portfolio-grid{
+  position:relative;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;margin-top:44px;
+}
+.portfolio-item{
+  position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);
+  cursor:pointer;transition:border-color .25s;
+  will-change:transform;
+}
+.portfolio-item:hover{border-color:var(--tape);}
+.portfolio-item img{
+  width:100%;display:block;transform:scale(1);
+  transition:transform .4s ease;
+}
+.portfolio-item:hover img{transform:scale(1.06);}
+
+.lightbox{
+  display:none;position:fixed;inset:0;z-index:10002;
+  background:rgba(0,0,0,0.92);justify-content:center;align-items:center;
+}
+.lightbox img{max-width:88vw;max-height:85vh;border-radius:10px;border:1px solid var(--line-strong);}
+.lightbox .close-modal{top:20px;right:35px;}
+
 /* ===== ACTIVITY MODAL ===== */
 .modal{display:none;position:fixed;z-index:10000;inset:0;background:rgba(0,0,0,0.95);justify-content:center;align-items:center;}
 .modal-content{
@@ -290,7 +316,7 @@ footer{text-align:center;padding:40px;color:var(--muted);font-family:var(--font-
 /* ===== CUSTOM CURSOR (desktop only) ===== */
 @media (hover:hover) and (pointer:fine){
   body{cursor:none;}
-  a,button,.card,.msg-card,.certificate-card,input,textarea,.chip{cursor:none;}
+  a,button,.card,.msg-card,.certificate-card,.portfolio-item,input,textarea,.chip{cursor:none;}
   #cursor-dot,#cursor-ring{
     position:fixed;top:0;left:0;pointer-events:none;z-index:99999;
     transform:translate(-50%,-50%);border-radius:50%;
@@ -355,7 +381,7 @@ footer{text-align:center;padding:40px;color:var(--muted);font-family:var(--font-
 
   <!-- 2. RESUME -->
   <section class="resume-section" id="resume">
-    <div class="eyebrow">00:01 &mdash; Resume</div>
+  
     <h2 class="section-title">Resume</h2>
     <p class="section-subtitle">Full breakdown of my education, skills, and experience.</p>
     <div class="btn-group">
@@ -378,7 +404,7 @@ footer{text-align:center;padding:40px;color:var(--muted);font-family:var(--font-
 
   <!-- 3. SKILLS -->
   <div class="scroll-section">
-    <div class="eyebrow">00:02 &mdash; Skills</div>
+
     <h2 class="section-title">Professional Skills</h2>
     <div class="track-wrapper">
       <div class="card"><img src="video.jpeg" alt="Video Editing"><span>Video Editing</span></div>
@@ -390,30 +416,28 @@ footer{text-align:center;padding:40px;color:var(--muted);font-family:var(--font-
     </div>
   </div>
 
-  <!-- 4. ACTIVITIES -->
-  <div class="scroll-section">
-    <div class="eyebrow">00:03 &mdash; Activities</div>
-    <h2 class="section-title">Other Activities</h2>
-    <div class="track-wrapper">
-      <div class="card"><i class="fas fa-video activity-icon"></i><span>AVC Team of SSSIHL NDG</span><button class="view-btn" onclick="openModal('AVC')">View More</button></div>
-      <div class="card"><i class="fas fa-tools activity-icon"></i><span>Maintenance Team of SSSIHL NDG</span><button class="view-btn" onclick="openModal('Maintenance')">View More</button></div>
-      <div class="card"><i class="fas fa-hands-helping activity-icon"></i><span>Member of SSSSO Telangana</span><button class="view-btn" onclick="openModal('SSSSO')">View More</button></div>
-      <div class="card"><i class="fas fa-leaf activity-icon"></i><span>Member of Eco Einsteins</span><button class="view-btn" onclick="openModal('EcoEinsteins')">View More</button></div>
-      <div class="card"><i class="fas fa-video activity-icon"></i><span>AVC Team of SSSIHL NDG</span><button class="view-btn" onclick="openModal('AVC')">View More</button></div>
-      <div class="card"><i class="fas fa-tools activity-icon"></i><span>Maintenance Team of SSSIHL NDG</span><button class="view-btn" onclick="openModal('Maintenance')">View More</button></div>
-      <div class="card"><i class="fas fa-hands-helping activity-icon"></i><span>Member of SSSSO Telangana</span><button class="view-btn" onclick="openModal('SSSSO')">View More</button></div>
-      <div class="card"><i class="fas fa-leaf activity-icon"></i><span>Member of Eco Einsteins</span><button class="view-btn" onclick="openModal('EcoEinsteins')">View More</button></div>
+  <!-- 3.5 CREATIVE PORTFOLIO -->
+  <section class="creative-portfolio" id="creative-portfolio">
+    <h2 class="section-title">Designs</h2>
+    <p class="section-subtitle">A few pieces from recent design work &mdash; click any image to view it larger.</p>
+    <div class="portfolio-grid">
+      <div class="portfolio-item" onclick="openLightbox('d1.png')"><img src="d1.png" alt="Design piece 1"></div>
+      <div class="portfolio-item" onclick="openLightbox('d2.png')"><img src="d2.png" alt="Design piece 2"></div>
+      <div class="portfolio-item" onclick="openLightbox('d3.png')"><img src="d3.png" alt="Design piece 3"></div>
+       <div class="portfolio-item" onclick="openLightbox('d4.png')"><img src="d4.png" alt="Design piece 4"></div>
+       <div class="portfolio-item" onclick="openLightbox('d5.png')"><img src="d5.png" alt="Design piece 5"></div>
+       <div class="portfolio-item" onclick="openLightbox('d6.png')"><img src="d6.png" alt="Design piece 6"></div>
+        <div class="portfolio-item" onclick="openLightbox('d7.png')"><img src="d7.png" alt="Design piece 7"></div>
+        <div class="portfolio-item" onclick="openLightbox('d8.png')"><img src="d8.png" alt="Design piece 8"></div>
+	 <div class="portfolio-item" onclick="openLightbox('d9.png')"><img src="d9.png" alt="Design piece 9"></div>
     </div>
+  </section>
+
+  <div id="lightbox" class="lightbox modal" onclick="closeLightboxOnOutsideClick(event)">
+    <span class="close-modal" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImg" src="" alt="Enlarged design">
   </div>
 
-  <div id="activityModal" class="modal" onclick="closeActivityModalOnOutsideClick(event)">
-    <div class="modal-content">
-      <span class="close-modal" onclick="closeModal()">&times;</span>
-      <h2 id="modalTitle"></h2>
-      <p id="modalDescription" style="color:var(--muted);line-height:1.7;"></p>
-      <div id="modalGallery" class="modal-gallery"></div>
-    </div>
-  </div>
 
   <!-- QUOTE -->
   <section class="quote-section">
@@ -426,31 +450,23 @@ footer{text-align:center;padding:40px;color:var(--muted);font-family:var(--font-
 
   <!-- 5. CERTIFICATES -->
   <section id="certificates">
-    <div class="eyebrow">00:04 &mdash; Certificates</div>
+
     <h2 class="section-title">Certificates &amp; Achievements</h2>
     <div class="certificate-grid">
       <div class="certificate-card">
-        <div class="cert-badge"><i class="fab fa-python"></i></div>
+        <div class="cert-badge"><i class="fas fa-hands-helping"></i></div>
         <div class="cert-content">
-          <h3>Python Programming</h3>
-          <p>Completed a structured Python Programming course covering core syntax, data structures, and problem-solving fundamentals — building a foundation for scripting and automation work.</p>
-          <button class="view-btn" onclick="window.open('certificate1.pdf', '_blank')">View Certificate</button>
+          <h3>Certified Sevadal Volunteer</h3>
+          <p>Certified Sevadal Volunteer — trained in structured community service and event coordination under Sri Sathya Sai Seva Organisations, Telangana State.</p>
+          <button class="view-btn" onclick="window.open('c1.pdf','c2.pdf','_blank')">View Certificate</button>
         </div>
       </div>
       <div class="certificate-card">
         <div class="cert-badge"><i class="fas fa-pen-nib"></i></div>
         <div class="cert-content">
           <h3>Graphic Design</h3>
-          <p>Certified in Canva and Adobe Photoshop, covering layout composition, color theory, typography, and photo editing — applied to posters, social media creatives, and event branding.</p>
-          <button class="view-btn" onclick="window.open('certificate2.pdf', '_blank')">View Certificate</button>
-        </div>
-      </div>
-      <div class="certificate-card">
-        <div class="cert-badge"><i class="fas fa-headphones-alt"></i></div>
-        <div class="cert-content">
-          <h3>Audio Mixing</h3>
-          <p>Hands-on Audio Mixing workshop covering sound balancing, noise reduction, and levels for live events and recordings — the same skills used with the AVC team's sound systems.</p>
-          <button class="view-btn" onclick="window.open('certificate3.pdf', '_blank')">View Certificate</button>
+          <p>"120-Hour Practical Training in Graphic Designing & Video Editing — certified by Sri Sathya Sai Seva Organisations, supported by Sri Sathya Sai Trust, Telangana."</p>
+          <button class="view-btn" onclick="window.open('c3.pdf', '_blank')">View Certificate</button>
         </div>
       </div>
     </div>
@@ -458,7 +474,7 @@ footer{text-align:center;padding:40px;color:var(--muted);font-family:var(--font-
 
   <!-- 6. CONTACT -->
   <section id="contact">
-    <div class="eyebrow">00:05 &mdash; Contact</div>
+    
     <h2 class="section-title">Get In Touch</h2>
     <p class="section-subtitle">Feel free to reach out for collaborations or project inquiries — send a message below or message me directly on any of these platforms.</p>
 
@@ -532,7 +548,7 @@ footer{text-align:center;padding:40px;color:var(--muted);font-family:var(--font-
     requestAnimationFrame(follow);
   }
   follow();
-  document.querySelectorAll('a,button,.card,.msg-card,.certificate-card,input,textarea,.chip').forEach(el=>{
+  document.querySelectorAll('a,button,.card,.msg-card,.certificate-card,.portfolio-item,input,textarea,.chip').forEach(el=>{
     el.addEventListener('mouseenter', ()=> ring.classList.add('active'));
     el.addEventListener('mouseleave', ()=> ring.classList.remove('active'));
   });
@@ -568,6 +584,71 @@ footer{text-align:center;padding:40px;color:var(--muted);font-family:var(--font-
     wf.appendChild(bar);
   }
 })();
+
+// --- CREATIVE PORTFOLIO: scroll-linked parallax spread + lightbox ---
+(function(){
+  const grid = document.querySelector('.portfolio-grid');
+  if(!grid) return;
+  const items = Array.from(grid.querySelectorAll('.portfolio-item'));
+  let offsets = [];       // each item's natural distance from the grid's horizontal center
+  let ticking = false;
+
+  // offsetLeft/offsetWidth reflect normal-flow layout and are unaffected by
+  // any transform we apply, so they're safe to re-measure after a resize.
+  function computeOffsets(){
+    const gridWidth = grid.offsetWidth;
+    offsets = items.map(item => (item.offsetLeft + item.offsetWidth / 2) - gridWidth / 2);
+  }
+
+  function updateParallax(){
+    const rect = grid.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const galleryCenter = rect.top + rect.height / 2;
+    const viewportCenter = vh / 2;
+
+    // Distance between the gallery's center and the viewport's center.
+    // progress peaks at 1 exactly when the gallery is centered on screen,
+    // and falls back to 0 as it moves away in either direction — so the
+    // spread genuinely starts from the middle of the screen, not the edge.
+    const range = vh * 0.7;
+    const distance = Math.abs(galleryCenter - viewportCenter);
+    let progress = 1 - distance / range;
+    progress = Math.min(1, Math.max(0, progress));
+
+    // At progress 0 the photos sit pulled in toward the middle;
+    // at progress 1 (gallery centered in the viewport) they sit at their
+    // natural spread-out grid position. This is a direct function of
+    // scroll position, so it reverses smoothly both scrolling down and back up.
+    const collapse = 1 - progress;
+    items.forEach((item, i) => {
+      const x = -offsets[i] * collapse * 0.85;
+      item.style.transform = `translateX(${x}px)`;
+    });
+    ticking = false;
+  }
+
+  function onScrollOrResize(){
+    if(!ticking){
+      requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('load', () => { computeOffsets(); updateParallax(); });
+  window.addEventListener('resize', () => { computeOffsets(); updateParallax(); });
+  window.addEventListener('scroll', onScrollOrResize, { passive: true });
+
+  // Run once immediately too, in case images/layout are already ready.
+  computeOffsets();
+  updateParallax();
+})();
+
+function openLightbox(src){
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+function closeLightbox(){ document.getElementById('lightbox').style.display = 'none'; }
+function closeLightboxOnOutsideClick(e){ if(e.target.id === 'lightbox') closeLightbox(); }
 
 // --- RESUME MODAL ---
 function openResumeModal(){ document.getElementById('resumeModal').style.display='flex'; }
