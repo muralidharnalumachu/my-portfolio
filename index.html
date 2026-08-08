@@ -678,6 +678,7 @@ function openResumeModal(){ document.getElementById('resumeModal').style.display
 function closeResumeModal(){ document.getElementById('resumeModal').style.display='none'; }
 function closeModalOnOutsideClick(e){ if(e.target.id==='resumeModal') closeResumeModal(); }
 
+
 // --- ACTIVITIES DATA & MODAL ---
 const activityData = {
   'AVC': {
@@ -700,7 +701,7 @@ const activityData = {
     description: 'Eco-Einsteins aims to build a greener campus and inspire students to take small but meaningful steps toward protecting the environment, believing that consistent action, teamwork, and awareness create long-term change. Activities include waste segregation and recycling drives, campus cleaning and plogging, plastic-reduction campaigns, water-conservation initiatives, paper and notebook recycling projects, sustainability workshops, and collaboration with recycling organizations and NGOs.',
     images: ['eco.JPG', 'eco1.JPG', 'eco2.JPG']
   }
-};
+};;
 
 function openModal(key){
   const data = activityData[key];
